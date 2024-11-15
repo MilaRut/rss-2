@@ -941,6 +941,8 @@ h2.section__title {
 
 .nav__link--current {
   cursor: default;
+  background-color: rgba(255, 70, 70, 0.1);
+  color: #ff4646;
 }
 
 .nav__link:not(.nav__link--current).focus-visible:focus {
@@ -988,6 +990,10 @@ h2.section__title {
 
 .about__content .section__caption {
   color: #ff4646;
+}
+
+.about__content .section__title {
+  padding-top: 1px;
 }
 
 .about__description {
@@ -1048,7 +1054,12 @@ h2.section__title {
 }
 
 .slider__heading .section__caption {
-  margin-bottom: 12px;
+  margin-bottom: 13px;
+  padding-left: 1px;
+}
+
+.slider__heading .section__title {
+  padding-left: 4px;
 }
 
 .slider__wrapper {
@@ -1156,11 +1167,16 @@ h2.section__title {
 
 .gifts__heading {
   text-align: center;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 
 .gifts__heading .section__caption {
   margin-bottom: 12px;
+  padding-left: 1px;
+}
+
+.gifts__heading .section__title {
+  padding-left: 4px;
 }
 
 .gifts__list {
@@ -1213,7 +1229,7 @@ h2.section__title {
 .gifts__description {
   background-color: #ffffff;
   border-radius: 20px;
-  padding: 20px;
+  padding: 20px 20px 18px;
   -webkit-box-flex: 1;
   -ms-flex-positive: 1;
   flex-grow: 1;
@@ -1229,7 +1245,7 @@ h2.section__title {
   letter-spacing: 0.05em;
   text-transform: uppercase;
   display: block;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 .gifts__tag[data-tag=work] {
@@ -1298,7 +1314,7 @@ h2.section__title {
 }
 
 .timer .section__caption {
-  margin-bottom: 8px;
+  margin-bottom: 9px;
 }
 
 .timer__list {
@@ -1424,7 +1440,7 @@ h2.section__title {
   display: grid;
   -ms-grid-columns: (1fr)[3];
   grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
+  gap: 12px;
   margin-bottom: 60px;
 }
 
@@ -1472,7 +1488,7 @@ h2.section__title {
   -webkit-box-align: center;
   -ms-flex-align: center;
   align-items: center;
-  gap: 12px;
+  gap: 11px;
   color: #181c29;
   padding: 113px 20px 20px;
 }
@@ -1489,6 +1505,7 @@ h2.section__title {
   font-size: 24px;
   line-height: 1.52;
   letter-spacing: 0.16em;
+  padding-left: 4px;
 }
 
 .footer__contacts-link span:last-child {
@@ -1515,7 +1532,7 @@ h2.section__title {
   -ms-flex-align: center;
   align-items: center;
   gap: 12px;
-  margin-bottom: 12px;
+  margin-bottom: 13px;
 }
 
 .footer__socials-link {
@@ -1551,7 +1568,7 @@ h2.section__title {
   font-size: 16px;
   line-height: 1.48;
   color: #181c29;
-  margin-bottom: 12px;
+  margin-bottom: 11px;
 }
 
 .footer__credentials {
