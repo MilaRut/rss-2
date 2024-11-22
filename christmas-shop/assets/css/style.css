@@ -10,7 +10,7 @@
  * 2. Prevent adjustments of font size after orientation changes in iOS.
  */
 
- html {
+html {
   line-height: 1.15;
   /* 1 */
   -webkit-text-size-adjust: 100%;
@@ -1165,6 +1165,10 @@ h2.section__title {
   transform: rotate(180deg);
 }
 
+.gifts .container {
+  padding: 0 8px;
+}
+
 .gifts__heading {
   text-align: center;
   margin-bottom: 18px;
@@ -1245,7 +1249,7 @@ h2.section__title {
   letter-spacing: 0.05em;
   text-transform: uppercase;
   display: block;
-  margin-bottom: 10px;
+  margin-bottom: 9px;
 }
 
 .gifts__tag[data-tag=work] {
@@ -1435,13 +1439,18 @@ h2.section__title {
   padding: 60px 0;
 }
 
+.footer .container {
+  padding: 0 8px;
+}
+
 .footer__contacts-list {
   display: -ms-grid;
   display: grid;
   -ms-grid-columns: (1fr)[3];
   grid-template-columns: repeat(3, 1fr);
   gap: 12px;
-  margin-bottom: 60px;
+  max-width: 1276px;
+  margin: 0 auto 60px;
 }
 
 .footer__contacts-item {
@@ -1585,6 +1594,267 @@ h2.section__title {
 
 .footer__credentials.focus-visible:focus {
   color: #ff4646;
+}
+
+@media (min-width: 1440px) {
+  .cta {
+    background-size: contain, contain;
+  }
+}
+
+@media (max-width: 1300px) {
+  .gifts__list {
+    -ms-grid-columns: (1fr)[2];
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .catalog .gifts__list {
+    -ms-grid-columns: (1fr)[3];
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 1279px) {
+  .footer__contacts-list {
+    -ms-grid-columns: auto;
+    grid-template-columns: auto;
+  }
+}
+
+@media (max-width: 1023px) {
+  .container {
+    padding: 0 8px;
+  }
+
+  .about__description {
+    padding: 106px 60px;
+  }
+
+  .slider__list {
+    margin-bottom: 19px;
+    padding: 0 8px;
+  }
+
+  .slider__buttons {
+    padding: 0 8px;
+  }
+
+  .gifts__heading {
+    margin-bottom: 19px;
+  }
+
+  .catalog .gifts__list {
+    -ms-grid-columns: (1fr)[2];
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer {
+    padding: 58px 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .top-btn {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    background-color: #ffffff;
+    border: 1px solid #ff4646;
+    border-radius: 50%;
+    width: 56px;
+    height: 56px;
+    color: #ff4646;
+    cursor: pointer;
+    opacity: 0;
+  }
+
+  .top-btn svg {
+    -webkit-transform: rotate(270deg);
+    -ms-transform: rotate(270deg);
+    transform: rotate(270deg);
+  }
+
+  .nav__toggle {
+    position: relative;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    width: 40px;
+    height: 40px;
+    background-color: rgba(255, 255, 255, 0);
+    border: none;
+    cursor: pointer;
+  }
+
+  .nav__toggle::before,
+  .nav__toggle::after {
+    position: absolute;
+    content: "";
+    left: 50%;
+    -webkit-transform: translateX(-50%);
+    -ms-transform: translateX(-50%);
+    transform: translateX(-50%);
+    width: 20px;
+    height: 1px;
+    background-color: #181c29;
+    -webkit-transition: -webkit-transform 0.3s ease;
+    transition: -webkit-transform 0.3s ease;
+    transition: transform 0.3s ease;
+    transition: transform 0.3s ease, -webkit-transform 0.3s ease;
+  }
+
+  .nav__toggle::before {
+    top: 16px;
+  }
+
+  .nav__toggle::after {
+    bottom: 16px;
+  }
+
+  .nav__toggle.is-active::before {
+    top: 50%;
+    -webkit-transform: translate(-50%, -50%) rotate(45deg);
+    -ms-transform: translate(-50%, -50%) rotate(45deg);
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
+
+  .nav__toggle.is-active::after {
+    top: 50%;
+    -webkit-transform: translate(-50%, -50%) rotate(-45deg);
+    -ms-transform: translate(-50%, -50%) rotate(-45deg);
+    transform: translate(-50%, -50%) rotate(-45deg);
+  }
+
+  .nav__list {
+    position: fixed;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    top: 64px;
+    left: 0;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    background: #fff;
+    width: 100%;
+    height: calc(100vh - 64px);
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    padding: 3px 0 0 3px;
+    -webkit-transform: translateX(1000px);
+    -ms-transform: translateX(1000px);
+    transform: translateX(1000px);
+    -webkit-transition: -webkit-transform 0.5s ease-in;
+    transition: -webkit-transform 0.5s ease-in;
+    transition: transform 0.5s ease-in;
+    transition: transform 0.5s ease-in, -webkit-transform 0.5s ease-in;
+  }
+
+  .nav__list.is-active {
+    -webkit-transform: translateX(0);
+    -ms-transform: translateX(0);
+    transform: translateX(0);
+    -webkit-transition: -webkit-transform 0.5s ease-in;
+    transition: -webkit-transform 0.5s ease-in;
+    transition: transform 0.5s ease-in;
+    transition: transform 0.5s ease-in, -webkit-transform 0.5s ease-in;
+    z-index: 100;
+  }
+
+  .nav__link {
+    font-size: 24px;
+    line-height: 1.52;
+    letter-spacing: 0.16em;
+  }
+}
+
+@media (max-width: 767px) {
+  .modal__wrapper {
+    padding: 60px 16px;
+  }
+
+  .modal__content {
+    width: 100%;
+    padding: 20px;
+  }
+
+  .modal--fit-content .modal__content {
+    width: 100%;
+  }
+
+  .about__content {
+    -ms-grid-columns: auto;
+    grid-template-columns: auto;
+  }
+
+  .about__content .section__title {
+    padding-top: 2px;
+  }
+
+  .about__description {
+    padding: 60px 20px 59px;
+    gap: 19px;
+  }
+
+  .about__image {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
+  .about__text {
+    max-width: 100%;
+    line-height: 1.5;
+  }
+
+  .gifts__list {
+    -ms-grid-columns: auto;
+    grid-template-columns: auto;
+  }
+
+  .catalog .gifts__list {
+    -ms-grid-columns: auto;
+    grid-template-columns: auto;
+  }
+
+  .gifts__tag {
+    margin-bottom: 10px;
+  }
+
+  .cta .container {
+    padding-top: 61px;
+  }
+
+  .cta .section__title {
+    line-height: 1.5;
+  }
+
+  .tags__list {
+    gap: 0;
+  }
+
+  .tags__tag {
+    padding: 12px 8px;
+  }
+
+  .footer {
+    padding: 60px 0;
+  }
+
+  .footer__contacts-list {
+    gap: 11px;
+  }
 }
 
 @media (hover: hover) {
