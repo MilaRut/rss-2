@@ -1,3 +1,4 @@
+import {setScrollDelay} from "./modules/scroll-delay.js";
 import {scrollToTop, showButton} from "./modules/top-btn.js";
 import {toggleMenu} from "./modules/menu.js";
 import {initTimer} from "./modules/timer.js";
@@ -15,4 +16,5 @@ window.addEventListener('DOMContentLoaded', () => {
   initSlider();
   renderBestGifts();
   renderGifts();
+  setScrollDelay();
 });

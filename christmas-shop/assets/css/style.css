@@ -420,7 +420,6 @@ body {
   margin: 0;
   padding: 0;
   min-height: 100vh;
-  overflow-x: hidden;
   scroll-behavior: smooth;
 }
 
@@ -637,11 +636,8 @@ button,
 
 .no-scroll {
   overflow: hidden;
-  position: fixed;
   width: 100%;
-  overflow: hidden;
-  top: 0;
-  left: 0;
+  height: 100%;
 }
 
 .top-btn-wrapper {
