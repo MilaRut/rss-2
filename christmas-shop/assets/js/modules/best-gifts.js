@@ -1,5 +1,5 @@
-import {getData} from './getdata';
-import {createCard} from './card-template';
+import {data} from './data.js';
+import {createCard} from './card-template.js';
 
 const bestGifts = document.querySelector('.best-gifts');
 
@@ -8,13 +8,12 @@ function getRandomObjects(data, count) {
   return shuffled.slice(0, count);
 }
 
-async function renderBestGifts() {
+function renderBestGifts() {
   if (!bestGifts) {
     return;
   }
 
   const giftsList = bestGifts.querySelector('.gifts__list');
-  const data = await getData();
   const randomObjects = getRandomObjects(data, 4);
   for (let i = 0; i < 4; i++) {
     createCard(randomObjects[i], giftsList);

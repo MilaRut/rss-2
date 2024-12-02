@@ -1,5 +1,5 @@
-import {getData} from './getdata';
-import {createCard} from './card-template';
+import {data} from './data.js';
+import {createCard} from './card-template.js';
 
 const catalog = document.querySelector('.catalog');
 
@@ -17,7 +17,6 @@ async function renderGifts() {
   }
 
   const giftsList = catalog.querySelector('.gifts__list');
-  const data = await getData();
 
   shuffleCards(data).forEach((card) => {
     createCard(card, giftsList);
