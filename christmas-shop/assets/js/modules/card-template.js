@@ -16,7 +16,7 @@ function renderModal(data) {
   const features = modal.querySelector('.modal__features-list');
   const modalCloseElements = document.querySelectorAll('[data-close-modal]');
 
-  modalImage.src = `./img/gift-for-${getTag(data.category)}.png`;
+  modalImage.src = `./assets/img/gift-for-${getTag(data.category)}.png`;
   modalImage.setAttribute('alt', data.name);
   modalTag.textContent = data.category;
   modalTag.setAttribute('data-tag', getTag(data.category));
@@ -40,7 +40,7 @@ function renderModal(data) {
       }
       icon.innerHTML = `
         <svg width="16" height="16" fill="currentColor">
-          <use xlink:href="./img/sprite.svg#snowflake"></use>
+          <use xlink:href="./assets/img/sprite.svg#snowflake"></use>
         </svg>
       `;
       icons.appendChild(icon);
@@ -66,7 +66,7 @@ export function createCard(data, parent) {
   card.classList = 'gifts__item';
   card.innerHTML =
     `<div class="gifts__image">
-      <img src="./img/gift-for-${getTag(data.category)}.png" width="310" height="230" alt="${data.name}.">
+      <img src="./assets/img/gift-for-${getTag(data.category)}.png" width="310" height="230" alt="${data.name}.">
     </div>
     <div class="gifts__description">
       <span class="gifts__tag" data-tag="${getTag(data.category)}">${data.category}</span>
