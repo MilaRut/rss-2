@@ -18,6 +18,16 @@ function toggleTags() {
     tag.addEventListener('click', () => {
       resetAll(tags);
       tag.classList.add('is-current');
+      const currentTag = tag.dataset.tag;
+      const allItems = document.querySelectorAll('.gifts__item');
+      allItems.forEach((item) => {
+        item.style.display = 'none';
+        if (item.dataset.tag === currentTag) {
+          item.style.display = 'flex';
+        } else if (currentTag === 'all') {
+          item.style.display = 'flex';
+        }
+      });
     });
   });
 }
