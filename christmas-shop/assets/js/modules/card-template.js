@@ -50,12 +50,15 @@ function renderModal(data) {
   }
 
   modal.classList.add('is-active');
+  const scrollBarWidth = window.innerWidth - document.documentElement.clientWidth;
   body.classList.add('no-scroll');
+  body.style.paddingRight = `${scrollBarWidth}px`;
 
   modalCloseElements.forEach((el) => {
     el.addEventListener('click', () => {
       modal.classList.remove('is-active');
       body.classList.remove('no-scroll');
+      body.style.paddingRight = ''
     });
   });
 }
