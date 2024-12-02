@@ -289,7 +289,34 @@
     </button>
   </div>
 
-  <script src="./assets/js/script.js"></script>
+  <div class="modal modal--preload">
+    <div class="modal__wrapper">
+      <div class="modal__overlay" data-close-modal></div>
+      <div class="modal__content">
+        <button class="modal__close-btn" type="button" aria-label="Закрыть окно." data-close-modal>
+          <svg width="40" height="40" fill="currentColor">
+            <use xlink:href="./assets/img/sprite.svg#icon-close"></use>
+          </svg>
+        </button>
+        <div class="modal__image">
+          <img src="" width="400" height="230" alt="">
+        </div>
+        <div class="modal__info">
+          <div class="modal__heading">
+            <p class="modal__tag gifts__tag"></p>
+            <h2 class="modal__title gifts__title"></h2>
+            <p class="modal__description"></p>
+          </div>
+          <div class="modal__features">
+            <p class="modal__features-title">Adds superpowers to:</p>
+            <ul class="modal__features-list list-reset"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./assets/js/script.js"></script>
 </body>
 
 </html>
