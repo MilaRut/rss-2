@@ -14,15 +14,11 @@ function initGame() {
 
 function setStartScreen() {
   const game = initGame();
-  const controlsContainer = createElement('div', ['controls']); 
+  const controlsContainer = createElement('div', ['controls']);
   game.appendChild(controlsContainer);
   const startButton = createElement('button', ['start-button', 'start']);
   startButton.textContent = 'Start Game';
   controlsContainer.appendChild(startButton);
-
-  startButton.addEventListener('click', () => {
-    startGame();
-  });
 
   const levelHeading = createElement('p', ['lvl-heading', 'start']);
   levelHeading.textContent = 'Choose level';
@@ -51,6 +47,10 @@ function setStartScreen() {
     })
   });
   renderKeyboard(game, currentLevel);
+
+  startButton.addEventListener('click', () => {
+    startGame();
+  });
 }
 
 function setRoundInterface() {
@@ -63,7 +63,7 @@ function setRoundInterface() {
   roundCounter.textContent = `Current round: ${currentRound}`;
   controls.appendChild(roundCounter);
 
-  const output = createElement('input', ['output-input'], {id: 'output', readonly: 'true'});
+  const output = createElement('input', ['output-input'], { id: 'output', readonly: 'true' });
   controls.appendChild(output);
 
   const repeatBtn = createElement('button', ['repeat-btn']);
@@ -73,10 +73,15 @@ function setRoundInterface() {
   const restartBtn = createElement('button', ['restart-btn']);
   restartBtn.textContent = 'New game';
   controls.appendChild(restartBtn);
+
+  restartBtn.addEventListener('click', () => {
+    const game = document.querySelector('.game');
+    document.body.removeChild(game);
+    initGamePlay();
+  });
 }
 
 function createRandomSequence() {
-  
 }
 
 export function initGamePlay() {
