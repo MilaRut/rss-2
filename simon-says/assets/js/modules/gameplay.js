@@ -14,22 +14,21 @@ function initGame() {
 
 function setStartScreen() {
   const game = initGame();
+
   const controlsContainer = createElement('div', ['controls']);
   game.appendChild(controlsContainer);
-  const startButton = createElement('button', ['start-button', 'start']);
-  startButton.textContent = 'Start Game';
+
+  const startButton = createElement('button', ['start-button', 'start'], {}, 'Start Game');
   controlsContainer.appendChild(startButton);
 
-  const levelHeading = createElement('p', ['lvl-heading', 'start']);
-  levelHeading.textContent = 'Choose level';
+  const levelHeading = createElement('p', ['lvl-heading', 'start'], {}, 'Choose level');
   controlsContainer.appendChild(levelHeading);
 
   const levelContainer = createElement('div', ['lvl-container', 'start']);
   controlsContainer.appendChild(levelContainer);
 
   levels.forEach((level) => {
-    const label = createElement('label', ['lvl-label'], { for: level });
-    label.textContent = level.toUpperCase();
+    const label = createElement('label', ['lvl-label'], { for: level }, level.toUpperCase());
     const input = createElement('input', ['lvl-input'], { id: level, name: 'level', type: 'radio', value: level });
     levelContainer.appendChild(input);
     levelContainer.appendChild(label);
@@ -55,23 +54,20 @@ function setStartScreen() {
 
 function setRoundInterface() {
   const controls = document.querySelector('.controls');
-  const lvlIndicator = createElement('p', ['lvl-indicator']);
-  lvlIndicator.textContent = `Current level: ${currentLevel}`;
+  
+  const lvlIndicator = createElement('p', ['lvl-indicator'], {}, `Current level: ${currentLevel}`);
   controls.appendChild(lvlIndicator);
 
-  const roundCounter = createElement('p', ['round-counter']);
-  roundCounter.textContent = `Current round: ${currentRound}`;
+  const roundCounter = createElement('p', ['round-counter'], {}, `Current round: ${currentRound}`);
   controls.appendChild(roundCounter);
 
   const output = createElement('input', ['output-input'], { id: 'output', readonly: 'true' });
   controls.appendChild(output);
 
-  const repeatBtn = createElement('button', ['repeat-btn']);
-  repeatBtn.textContent = 'Repeat the sequence';
+  const repeatBtn = createElement('button', ['repeat-btn'], {}, 'Repeat the sequence');
   controls.appendChild(repeatBtn);
 
-  const restartBtn = createElement('button', ['restart-btn']);
-  restartBtn.textContent = 'New game';
+  const restartBtn = createElement('button', ['restart-btn'], {}, 'New game');
   controls.appendChild(restartBtn);
 
   restartBtn.addEventListener('click', () => {
@@ -82,6 +78,10 @@ function setRoundInterface() {
 }
 
 function createRandomSequence() {
+  const keys = document.querySelectorAll('.key');
+  const sequence = [];
+  
+
 }
 
 export function initGamePlay() {
@@ -94,31 +94,35 @@ function startGame() {
     elem.style.display = 'none';
   })
   setRoundInterface();
-  createRandomSequence(currentLevel);
+  startRound();
+}
+
+function startRound() {
+  createRandomSequence();
 }
 
 
 
 
-export function handleKeyBlock() {
-  const keys = document.querySelectorAll('.key');
+// export function handleKeyBlock() {
+//   const keys = document.querySelectorAll('.key');
 
-  if (!keys.length) {
-    setTimeout(handleKeyBlock, 200);
-    return;
-  }
+//   if (!keys.length) {
+//     setTimeout(handleKeyBlock, 200);
+//     return;
+//   }
 
-  function blockKeys() {
-    keys.forEach((key) => {
-      key.disabled = true;
-    });
-    keysBlocked = true;
-  }
+//   function blockKeys() {
+//     keys.forEach((key) => {
+//       key.disabled = true;
+//     });
+//     keysBlocked = true;
+//   }
 
-  function unblockKeys() {
-    keys.forEach((key) => {
-      key.disabled = false;
-    });
-    keysBlocked = false;
-  }
-}
+//   function unblockKeys() {
+//     keys.forEach((key) => {
+//       key.disabled = false;
+//     });
+//     keysBlocked = false;
+//   }
+// }

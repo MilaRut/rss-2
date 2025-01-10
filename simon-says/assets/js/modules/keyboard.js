@@ -15,25 +15,17 @@ const keys = {
 
 export function renderKeyboard(parent, level) {
   const keyboardContainer = createElement('div', ['kb-container']);
-  parent.appendChild(keyboardContainer);
 
   const selectedKeys = keys[level];
 
   selectedKeys.forEach(row => {
     const keysRow = createElement('div', ['kb-row']);
     row.forEach((key) => {
-      const letter = createElement('button', ['key'], { type: 'button' });
-      letter.textContent = key;
-      letter.addEventListener('click', () => {
-        handleKeyPress(key);
-      });
+      const letter = createElement('button', ['key'], { type: 'button' }, key);
       keysRow.appendChild(letter);
     });
     keyboardContainer.appendChild(keysRow);
   });
-}
-
-function handleKeyPress(key) {
-  // Здесь вы можете определить, что делать при нажатии клавиши
-  console.log(`Key pressed: ${key}`);
+  
+  parent.appendChild(keyboardContainer);
 }
