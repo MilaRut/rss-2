@@ -39,9 +39,6 @@ export function setStartScreen() {
   const startButton = createElement('button', ['start-button', 'start'], { type: 'button' }, 'Start Game');
   btnsContainer.appendChild(startButton);
 
-  const output = createElement('input', ['output'], { id: 'output', readonly: 'true' });
-  controlsContainer.appendChild(output);
-
   levels.forEach((level) => {
     const label = createElement('label', ['lvl-label'], { for: level }, level.toUpperCase());
     const input = createElement('input', ['lvl-input'], { id: level, name: 'level', type: 'radio', value: level });
@@ -76,7 +73,9 @@ export function setStartScreen() {
 }
 
 function startGame() {
+  const game = document.querySelector('.game');
   const startElements = document.querySelectorAll('.start');
+  game.classList.add('started');
   startElements.forEach((elem) => {
     elem.style.display = 'none';
   })
@@ -90,6 +89,7 @@ function startGame() {
 
 function restartGame() {
   const game = document.querySelector('.game');
+  game.classList.remove('started');
   document.body.removeChild(game);
   currentRound = 1;
   currentSequence = [];
@@ -100,6 +100,7 @@ function restartGame() {
 function setRoundInterface() {
   const btnsContainer = document.querySelector('.buttons-container');
   const topContainer = document.querySelector('.top-container');
+  const controls = document.querySelector('.controls');
 
   const roundCounter = createElement('p', ['round-counter'], {}, `Round: ${currentRound}`);
   topContainer.appendChild(roundCounter);
@@ -115,7 +116,8 @@ function setRoundInterface() {
   const restartBtn = createElement('button', ['restart-btn'], { type: 'button' }, 'New game');
   btnsContainer.appendChild(restartBtn);
 
-  document.querySelector('.output').classList.add('active');
+  const output = createElement('input', ['output'], { id: 'output', readonly: 'true' });
+  controls.appendChild(output);
 
   restartBtn.addEventListener('click', () => {
     restartGame();

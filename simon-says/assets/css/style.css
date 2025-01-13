@@ -29,6 +29,11 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+  margin-bottom: 55px;
+}
+
+.game.started .controls {
+  margin-bottom: 0;
 }
 
 .top-container {
@@ -74,6 +79,14 @@ body {
   display: flex;
 }
 
+.game.started .lvl-label {
+  display: none;
+}
+
+.game.started .lvl-input:checked + .lvl-label {
+  display: flex;
+}
+
 .buttons-container {
   display: flex;
   justify-content: center;
@@ -82,18 +95,13 @@ body {
 }
 
 .output {
-  opacity: 0;
-  pointer-events: 0;
+  pointer-events: none;
   background-color: transparent;
   border: none;
   border-bottom: 3px solid green;
   cursor: default;
   font-size: 36px;
   color: green;
-}
-
-.output.active {
-  opacity: 1;
 }
 
 .output.error {
