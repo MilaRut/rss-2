@@ -1,6 +1,7 @@
 import { createElement } from "./createElement.js";
 import { renderKeyboard } from "./keyboard.js";
 import { keys } from "./keyboard.js";
+import { showConfetti } from "./confetti.js";
 
 const levels = ['easy', 'medium', 'hard'];
 let currentLevel = 'easy';
@@ -12,6 +13,15 @@ let clickHandler;
 let isDemoEnded = true;
 let errors = 0;
 
+const correct = {
+  1: 'Correct!',
+  2: 'You\'re on the right track!',
+  3: 'Awesome!',
+  4: 'Well done!',
+  5: 'Great job!',
+  6: 'Excellent! Wanna play again? Press the button "New Game".'
+}
+
 function initGame() {
   const game = createElement('div', ['game']);
   document.body.appendChild(game);
@@ -20,6 +30,11 @@ function initGame() {
 
 export function setStartScreen() {
   const game = initGame();
+
+  const confetti = document.querySelector('.confetti-container');
+  if (confetti) {
+    document.body.removeChild(confetti);
+  }
 
   const controlsContainer = createElement('div', ['controls']);
   game.appendChild(controlsContainer);
@@ -106,7 +121,7 @@ function setRoundInterface() {
   topContainer.appendChild(roundCounter);
 
 
-  const repeatBtn = createElement('button', ['repeat-btn', 'button'], { type: 'button' }, 'Repeat');
+  const repeatBtn = createElement('button', ['repeat-btn', 'button'], { type: 'button' }, 'Repeat the sequence');
   btnsContainer.appendChild(repeatBtn);
 
   const nextRoundBtn = createElement('button', ['next-round-btn', 'button'], {}, 'Next round');
@@ -235,7 +250,7 @@ const isEnglishLayout = (char) => {
 
 function startRound() {
   document.querySelector('.feedback').textContent = '';
-  document.querySelector('.round-counter').textContent = `Current round: ${currentRound}`;
+  document.querySelector('.round-counter').textContent = `Round: ${currentRound}`;
   document.querySelector('.repeat-btn').disabled = false;
   document.querySelector('.repeat-btn').style.display = 'block';
 
@@ -288,6 +303,7 @@ function handleInput(char) {
   const output = document.querySelector('.output');
   const repeatBtn = document.querySelector('.repeat-btn');
   const nextRoundBtn = document.querySelector('.next-round-btn');
+  const body = document.querySelector('body');
 
   clearButtonsClass(buttons);
 
@@ -304,13 +320,14 @@ function handleInput(char) {
     currentIndex++;
 
     if (currentIndex === currentSequence.length) {
-      document.querySelector('.feedback').textContent = 'Correct! Press the button "Next round"!';
+      document.querySelector('.feedback').textContent = `${correct[currentRound]} Press the button "Next round"!`;
       document.removeEventListener('keyup', keyupHandler);
       document.removeEventListener('click', clickHandler);
       currentRound++;
       if (currentRound === 6) {
         repeatBtn.disabled = true;
-        document.querySelector('.feedback').textContent = 'You win! Wanna play again? Press the button "New Game".';
+        showConfetti(body);
+        document.querySelector('.feedback').textContent = `${correct[currentRound]} Press the button "Next round"!`;
         return;
       }
       currentSequence = [];
@@ -341,11 +358,11 @@ function handleInput(char) {
     }
     errors++;
     if (errors > 1) {
-      document.querySelector('.feedback').textContent = 'You lost! You can restart the game. Press the button "New Game".';
+      document.querySelector('.feedback').textContent = 'You lost! Play again! Press the button "New Game".';
       return;
     }
 
-    document.querySelector('.feedback').textContent = 'Wrong! Try again! Press the button "Repeat the sequence".';
+    document.querySelector('.feedback').textContent = 'Oh, no! You\'re wrong! Try again! Press "Repeat the sequence".';
     document.removeEventListener('keyup', keyupHandler);
     document.removeEventListener('click', clickHandler);
   }
