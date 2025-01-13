@@ -36,7 +36,7 @@ export function setStartScreen() {
   const btnsContainer = createElement('div', ['buttons-container']);
   controlsContainer.appendChild(btnsContainer);
 
-  const startButton = createElement('button', ['start-button', 'start'], { type: 'button' }, 'Start Game');
+  const startButton = createElement('button', ['start-button', 'start', 'button'], { type: 'button' }, 'Start Game');
   btnsContainer.appendChild(startButton);
 
   levels.forEach((level) => {
@@ -106,14 +106,14 @@ function setRoundInterface() {
   topContainer.appendChild(roundCounter);
 
 
-  const repeatBtn = createElement('button', ['repeat-btn'], { type: 'button' }, 'Repeat the sequence');
+  const repeatBtn = createElement('button', ['repeat-btn', 'button'], { type: 'button' }, 'Repeat');
   btnsContainer.appendChild(repeatBtn);
 
-  const nextRoundBtn = createElement('button', ['next-round-btn'], {}, 'Next round');
+  const nextRoundBtn = createElement('button', ['next-round-btn', 'button'], {}, 'Next round');
   nextRoundBtn.style.display = 'none';
   btnsContainer.appendChild(nextRoundBtn);
 
-  const restartBtn = createElement('button', ['restart-btn'], { type: 'button' }, 'New game');
+  const restartBtn = createElement('button', ['restart-btn', 'button'], { type: 'button' }, 'New game');
   btnsContainer.appendChild(restartBtn);
 
   const output = createElement('input', ['output'], { id: 'output', readonly: 'true' });
@@ -142,7 +142,7 @@ function showSequence(sequenceLength) {
   isDemoEnded = false;
   let sequence = createRandomSequence(sequenceLength);
   currentSequence = sequence;
-  console.log('currentSequence:', currentSequence);
+  console.log(`${currentRound} round: ${currentSequence.join(' ')}`);
 
   const buttons = document.querySelectorAll('.key');
 
@@ -239,9 +239,6 @@ function startRound() {
   document.querySelector('.repeat-btn').disabled = false;
   document.querySelector('.repeat-btn').style.display = 'block';
 
-  console.log('');
-  console.log('Раунд', currentRound);
-
   let currentLength = currentRound * 2;
   errors = 0;
 
@@ -259,9 +256,6 @@ function startRound() {
   keyupHandler = (e) => {
     if (isDemoEnded) {
       const char = e.key;
-      console.log('');
-      console.log('ввод', char.toUpperCase());
-      console.log('проверка', currentSequence[currentIndex]);
       if (currentLevel == 'medium' || currentLevel == 'hard') {
         if (!isEnglishLayout(char)) {
           document.querySelector('.feedback').textContent = 'Please switch to English';
@@ -279,9 +273,6 @@ function startRound() {
     if (isDemoEnded && e.target.classList.contains('key')) {
       const btn = e.target;
       const char = btn.textContent.toUpperCase();
-      console.log('');
-      console.log('ввод с виртуальной клавиатуры', char.toUpperCase());
-      console.log('проверка', currentSequence[currentIndex]);
       if (validCharacters.includes(char.toUpperCase())) {
         handleInput(char);
       }
@@ -295,6 +286,8 @@ function startRound() {
 function handleInput(char) {
   const buttons = document.querySelectorAll('.key');
   const output = document.querySelector('.output');
+  const repeatBtn = document.querySelector('.repeat-btn');
+  const nextRoundBtn = document.querySelector('.next-round-btn');
 
   clearButtonsClass(buttons);
 
@@ -316,14 +309,12 @@ function handleInput(char) {
       document.removeEventListener('click', clickHandler);
       currentRound++;
       if (currentRound === 6) {
+        repeatBtn.disabled = true;
         document.querySelector('.feedback').textContent = 'You win! Wanna play again? Press the button "New Game".';
         return;
       }
       currentSequence = [];
       currentIndex = 0;
-
-      const repeatBtn = document.querySelector('.repeat-btn');
-      const nextRoundBtn = document.querySelector('.next-round-btn');
       repeatBtn.style.display = 'none';
       nextRoundBtn.style.display = 'block';
 

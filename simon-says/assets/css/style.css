@@ -5,12 +5,21 @@
   user-select: none;
 }
 
+html {
+  font-family: "Montserrat", "Arial", serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+  color: #070707;
+}
+
 body {
   display: flex;
   justify-content: center;
   width: 100%;
   min-height: 100vh;
-  background-color: rgb(209, 209, 209);
+  background: #d3cce3;
+  background: linear-gradient(to right, #d3cce3, #e9e4f0);
   padding-top: 50px;
 }
 
@@ -21,6 +30,7 @@ body {
   justify-content: center;
   gap: 20px;
   height: fit-content;
+  padding: 15px;
 }
 
 .controls {
@@ -39,7 +49,7 @@ body {
 .top-container {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 7px;
 }
 
 .lvl-heading {
@@ -54,13 +64,14 @@ body {
 
 .lvl-label {
   padding: 5px 7px;
-  background-color: rgb(102, 102, 102);
+  background-color: #609e67;
   display: flex;
   align-items: center;
   justify-content: center;
   color: white;
   border-radius: 5px;
   cursor: pointer;
+  box-shadow: 0px -2px 3px 1px #0e4603 inset, 0px 2px 3px 1px rgb(204 251 205 / 70%) inset;
 }
 
 .lvl-input {
@@ -68,7 +79,7 @@ body {
 }
 
 .lvl-input:checked + .lvl-label {
-  background-color: rgb(155, 155, 155);
+  background-color: #346a3a;
 }
 
 .lvl-input.active:checked + .lvl-label {
@@ -86,6 +97,17 @@ body {
 .game.started .lvl-input:checked + .lvl-label {
   display: flex;
 }
+.game.started .lvl-container {
+  border-right: 1px solid black;
+  padding-right: 10px;
+}
+
+.round-counter {
+  border-left: 1px solid black;
+  padding-left: 10px;
+  padding: 5px 0;
+  padding-left: 10px;
+}
 
 .buttons-container {
   display: flex;
@@ -94,19 +116,47 @@ body {
   gap: 10px;
 }
 
+.button {
+  min-width: 150px;
+  border: none;
+  padding: 10px 20px;
+  font-family: "Montserrat", "Arial", serif;
+  font-weight: 500;
+  text-transform: uppercase;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: opacity 0.3s ease-in;
+  background-color: #e6e6e6;
+  box-shadow: 0px -2px 3px 1px #bab9b9 inset, 0px 2px 3px 1px rgba(255, 255, 255, 0.7) inset;
+}
+
+.button:hover {
+  box-shadow: 0px -3px 5px 1px #bab9b9 inset, 0px 1px 3px 1px rgba(255, 255, 255, 0.7) inset;
+}
+
+.button:active {
+  box-shadow: 0px -1px 3px 1px #aeaeae inset, 0px 1px 3px 1px rgb(255 255 255) inset;
+}
+
+.button:disabled {
+  pointer-events: none;
+  cursor: default;
+}
+
 .output {
+  width: 100%;
   pointer-events: none;
   background-color: transparent;
   border: none;
-  border-bottom: 3px solid green;
+  border-bottom: 3px solid #008000;
   cursor: default;
   font-size: 36px;
-  color: green;
+  color: #008000;
 }
 
 .output.error {
-  color: red;
-  border-color: red;
+  color: #ff0000;
+  border-color: #ff0000;
 }
 
 .output:focus,
@@ -121,9 +171,10 @@ body {
   gap: 10px;
   width: 100%;
   max-width: 650px;
-  background-color: grey;
+  background-color: #93718c;
   padding: 20px;
   border-radius: 20px;
+  box-shadow: 0px -2px 4px 1px rgba(114, 69, 109, 0.8) inset, 0px 2px 4px 1px rgba(229, 200, 229, 0.6) inset;
 }
 
 .kb-row {
@@ -134,8 +185,8 @@ body {
 }
 
 .key {
-  border: 1px solid grey;
-  background-color: white;
+  border: none;
+  background-color: #dbdbdb;
   color: black;
   display: flex;
   align-items: center;
@@ -146,6 +197,7 @@ body {
   max-width: 50px;
   border-radius: 7px;
   cursor: pointer;
+  box-shadow: 0px -2px 4px 1px #aaaaaa inset, 0px 2px 4px 1px #ffffff inset;
 }
 
 .key:focus,
@@ -154,7 +206,8 @@ body {
 }
 
 .key.active {
-  background-color: green;
+  background-color: #008000;
+  box-shadow: 0px -2px 4px 1px #005519 inset, 0px 2px 4px 1px #21b54c inset;
 }
 
 .key.error {
@@ -163,10 +216,25 @@ body {
 
 .key:disabled {
   pointer-events: none;
-  border: 1px solid grey;
   color: black;
 }
 
 .feedback {
   order: 1;
+  font-size: 18px;
+  text-align: center;
+}
+
+@media (max-width: 767px) {
+  body {
+    padding-top: 30px;
+  }
+
+  .key {
+    height: 40px;
+  }
+
+  .kb-row {
+    flex-wrap: wrap;
+  }
 }
