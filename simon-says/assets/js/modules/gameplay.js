@@ -5,7 +5,7 @@ import { showConfetti } from "./confetti.js";
 
 const levels = ['easy', 'medium', 'hard'];
 let currentLevel = 'easy';
-let currentRound = 1;
+let currentRound = 5;
 let currentSequence = [];
 let currentIndex = 0;
 let keyupHandler;
@@ -327,7 +327,7 @@ function handleInput(char) {
       if (currentRound === 6) {
         repeatBtn.disabled = true;
         showConfetti(body);
-        document.querySelector('.feedback').textContent = `${correct[currentRound]} Press the button "Next round"!`;
+        document.querySelector('.feedback').textContent = `${correct[currentRound]}`;
         return;
       }
       currentSequence = [];
