@@ -5,7 +5,7 @@ import { showConfetti } from "./confetti.js";
 
 const levels = ['easy', 'medium', 'hard'];
 let currentLevel = 'easy';
-let currentRound = 5;
+let currentRound = 1;
 let currentSequence = [];
 let currentIndex = 0;
 let keyupHandler;
