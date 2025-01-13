@@ -2,6 +2,7 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  user-select: none;
 }
 
 body {
@@ -28,7 +29,17 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  min-height: 100px;
+  margin-bottom: 55px;
+}
+
+.game.started .controls {
+  margin-bottom: 0;
+}
+
+.top-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .lvl-heading {
@@ -60,6 +71,50 @@ body {
   background-color: rgb(155, 155, 155);
 }
 
+.lvl-input.active:checked + .lvl-label {
+  display: none;
+}
+
+.lvl-input.active:checked + .lvl-label {
+  display: flex;
+}
+
+.game.started .lvl-label {
+  display: none;
+}
+
+.game.started .lvl-input:checked + .lvl-label {
+  display: flex;
+}
+
+.buttons-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.output {
+  pointer-events: none;
+  background-color: transparent;
+  border: none;
+  border-bottom: 3px solid green;
+  cursor: default;
+  font-size: 36px;
+  color: green;
+}
+
+.output.error {
+  color: red;
+  border-color: red;
+}
+
+.output:focus,
+.output:focus-visible {
+  outline: none;
+}
+
+
 .kb-container {
   display: flex;
   flex-direction: column;
@@ -79,7 +134,9 @@ body {
 }
 
 .key {
+  border: 1px solid grey;
   background-color: white;
+  color: black;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -91,15 +148,25 @@ body {
   cursor: pointer;
 }
 
-.key:active {
-  background-color: green;
+.key:focus,
+.key.key:focus-visible {
+  outline: none;
 }
 
 .key.active {
   background-color: green;
 }
 
+.key.error {
+  background-color: rgb(255, 0, 0);
+}
+
 .key:disabled {
-  opacity: 0.8;
   pointer-events: none;
+  border: 1px solid grey;
+  color: black;
+}
+
+.feedback {
+  order: 1;
 }

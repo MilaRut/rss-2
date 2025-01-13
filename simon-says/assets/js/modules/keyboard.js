@@ -1,6 +1,6 @@
 import { createElement } from "./createElement.js";
 
-const keys = {
+export const keys = {
   easy: [['1', '2', '3', '4', '5', '6', '7', '8', '9', '0']],
   medium: [['Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P'],
   ['A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L'],
@@ -21,7 +21,7 @@ export function renderKeyboard(parent, level) {
   selectedKeys.forEach(row => {
     const keysRow = createElement('div', ['kb-row']);
     row.forEach((key) => {
-      const letter = createElement('button', ['key'], { type: 'button' }, key);
+      const letter = createElement('button', ['key'], { type: 'button', disabled: true }, key);
       keysRow.appendChild(letter);
     });
     keyboardContainer.appendChild(keysRow);
